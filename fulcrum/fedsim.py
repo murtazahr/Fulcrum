@@ -23,6 +23,12 @@ DEV = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 
 
 # ---------------------------------------------------------------- accounting
+_ALPHAS = np.concatenate([np.arange(1.01, 64, 0.01), np.arange(64, 4096, 1.0)])
+_LOG1P_M_INV_A = np.log1p(-1.0 / _ALPHAS)
+_LOG_A = np.log(_ALPHAS)
+_A_MINUS_1 = _ALPHAS - 1.0
+
+
 def eps_silo(T: int, sigma: float, delta: float = 1e-5, sens: float = 2.0) -> float:
     """(eps, delta) for T-fold composition of the silo-level Gaussian mechanism.
 
@@ -31,12 +37,9 @@ def eps_silo(T: int, sigma: float, delta: float = 1e-5, sens: float = 2.0) -> fl
     """
     if sigma <= 0:
         return float("inf")
-    best = float("inf")
-    for alpha in np.concatenate([np.arange(1.01, 64, 0.01), np.arange(64, 4096, 1.0)]):
-        rdp = T * alpha * (sens ** 2) / (2 * sigma ** 2)
-        e = rdp + math.log1p(-1 / alpha) - (math.log(delta) + math.log(alpha)) / (alpha - 1)
-        best = min(best, e)
-    return float(best)
+    rdp = T * _ALPHAS * (sens ** 2) / (2.0 * sigma ** 2)
+    e = rdp + _LOG1P_M_INV_A - (math.log(delta) + _LOG_A) / _A_MINUS_1
+    return float(np.min(e))
 
 
 # ---------------------------------------------------------------- allocation

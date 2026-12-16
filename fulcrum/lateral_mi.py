@@ -61,10 +61,11 @@ def ell(m, kappa, a0=2.0, b0=2.0, n_mc=20000, seed=0):
     logL -= logL.max(axis=1, keepdims=True)
     post = prior[None, :] * np.exp(logL)
     post /= (post.sum(1, keepdims=True) * DPHI)
-    q_cond = np.maximum((post @ M) * DPHI, 1e-300)
     lo = np.clip(np.searchsorted(PGRID, p_i) - 1, 0, NP - 2)
-    w = (p_i - PGRID[lo]) / (PGRID[lo + 1] - PGRID[lo]); r = np.arange(n_mc)
-    lq_c = (1 - w) * np.log(q_cond[r, lo]) + w * np.log(q_cond[r, lo + 1])
+    w = (p_i - PGRID[lo]) / (PGRID[lo + 1] - PGRID[lo])
+    q_lo = np.maximum(np.einsum("ij,ji->i", post, M[:, lo]) * DPHI, 1e-300)
+    q_hi = np.maximum(np.einsum("ij,ji->i", post, M[:, lo + 1]) * DPHI, 1e-300)
+    lq_c = (1 - w) * np.log(q_lo) + w * np.log(q_hi)
     lq_m = (1 - w) * log_qm[lo] + w * log_qm[lo + 1]
     return float(np.mean(lq_c - lq_m))
 
