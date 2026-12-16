@@ -69,3 +69,6 @@ coverage.xml
 .claude/
 references/
 fulcrum/lev.log
+
+# Privacy-clean v3 frozen-backbone embedding cache (reproducible)
+/data_cache/

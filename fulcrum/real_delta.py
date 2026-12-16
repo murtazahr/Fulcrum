@@ -12,8 +12,8 @@ for s in range(3):
     gr=np.array(sum([[j]*int(x) for j,x in enumerate(sizes)],[]))
     lbl="Cellular MEC, 60 base stations (long-tailed devices/BS)" if s==0 else f"   (seed {s})"
     print(f"{lbl:<54}{60:>8}{len(gr):>7}{delta_of(np.ones(len(gr)),gr):>7.1f}%")
-print(f"{'Fed-ISIC2019, natural hospital regions [3,1,1,1]':<54}{4:>8}{6:>7}"
-      f"{delta_of([9930,3163,2691,1807,655,351],[0,0,0,1,2,3]):>7.1f}%")
+print(f"{'Fed-ISIC2019, natural hospital regions [1,3,1,1]':<54}{4:>8}{6:>7}"
+      f"{delta_of([9930,3163,2691,1807,655,351],[0,1,1,2,3,1]):>7.2f}%")
 sites=[30,10,5,3,1,1]; gr=np.array(sum([[j]*x for j,x in enumerate(sites)],[]))
 print(f"{'Multinational consortium, sites/country 30/10/5/3/1/1':<54}{6:>8}{sum(sites):>7}"
       f"{delta_of(np.ones(sum(sites)),gr):>7.1f}%")

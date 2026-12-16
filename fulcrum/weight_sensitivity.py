@@ -57,8 +57,8 @@ def sweep(groups, s_log, reps=REPS):
     return float(np.mean(d)), float(np.mean(ratio))
 
 
-ISIC_W = np.array([9930, 3163, 2691, 1807, 655, 351], float)   # Fed-ISIC2019, as in Table 4
-ISIC_G = np.array([0, 0, 0, 1, 2, 3])                          # natural hospital regions 3/1/1/1
+ISIC_W = np.array([9930, 3163, 2691, 1807, 655, 351], float)   # Fed-ISIC2019: BCN, Vienna(molemax), Vienna(modern), Rosendahl, MSK, Vienna(dias)
+ISIC_G = np.array([0, 1, 1, 2, 3, 1])                          # natural hospital regions (Barcelona, Vienna x3, Queensland, New York)
 
 
 if __name__ == "__main__":
